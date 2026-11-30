@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beango — Meet the Nuña</title>
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+body{margin:0;background:#F7F0E6}
+a{color:#3A1C14}a:hover{color:#B0302B}
+@keyframes bean-shake{0%,8%{transform:rotate(0)}12%{transform:rotate(-7deg)}16%{transform:rotate(7deg)}20%{transform:rotate(-7deg)}24%{transform:rotate(7deg)}28%{transform:rotate(-5deg)}32%{transform:rotate(5deg)}36%,100%{transform:rotate(0)}}
+@keyframes bean-hide{0%,38%{opacity:1;transform:scale(1)}42%{opacity:1;transform:scale(1.15)}44%,92%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}
+@keyframes pop-show{0%,40%{opacity:0;transform:scale(.3)}46%{opacity:1;transform:scale(1.18)}52%{transform:scale(.94)}58%,86%{opacity:1;transform:scale(1)}92%,100%{opacity:0;transform:scale(1)}}
+@keyframes burst{0%,40%{opacity:0;transform:scale(.6)}46%{opacity:1;transform:scale(1)}60%{opacity:0;transform:scale(1.35)}100%{opacity:0}}
+@keyframes pop-tag{0%,42%{opacity:0;transform:rotate(8deg) scale(.4)}48%{opacity:1;transform:rotate(8deg) scale(1.2)}54%,86%{opacity:1;transform:rotate(8deg) scale(1)}92%,100%{opacity:0;transform:rotate(8deg) scale(1)}}
+.nb{transform-box:fill-box;transform-origin:center}
+.nb-shake{animation:bean-shake 2.6s ease-in-out infinite}
+.nb-bean{animation:bean-hide 2.6s ease-in-out infinite}
+.nb-pop{animation:pop-show 2.6s ease-out infinite}
+.nb-burst{animation:burst 2.6s ease-out infinite}
+.pop-tag{animation:pop-tag 2.6s ease-out infinite}
+.d1{animation-delay:.35s}.d2{animation-delay:.7s}
+@media (prefers-reduced-motion: reduce){.nb-shake,.nb-bean,.nb-pop,.nb-burst,.pop-tag{animation:none}.nb-pop{opacity:1}.nb-bean{opacity:0}.pop-tag{opacity:1;transform:rotate(8deg)}}
+</style>
+<style>body{margin:0;background:#E8DECF}#app{display:flex;justify-content:center}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="width: 100%; max-width: 430px; min-height: 0; --mh: 3500px; box-sizing: border-box; font-family: 'Barlow', system-ui, sans-serif; color: #3A1C14; background: #F7F0E6; position: relative">
+
+<header style="position: sticky; top: 0; z-index: 5; background: #F7F0E6; border-bottom: 2px solid #3A1C14">
+<div style="background: #3A1C14; color: #F7F0E6; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-align: center; padding: 8px 12px">FREE SHIPPING OVER [THRESHOLD]</div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 16px">
+<button type="button" onClick="{{toggle}}" aria-label="{{menuLabel}}" style="width: 44px; height: 44px; border: 2px solid #3A1C14; border-radius: 50%; background: #FBF7F0; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="#3A1C14" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="17" y2="6"></line><line x1="3" y1="14" x2="17" y2="14"></line></g></svg>
+</button>
+<a href="index.html" aria-label="Beango home" style="text-decoration: none; display: inline-block; background: #3A1C14; padding: 2px 14px; transform: skewX(-10deg)"><span style="display: inline-block; transform: skewX(10deg); font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 28px; line-height: 1.1; color: #F7F0E6">BEANGO</span></a>
+<a href="shop.html" aria-label="Bag, 0 items" style="width: 44px; height: 44px; border-radius: 50%; background: #3A1C14; color: #F7F0E6; display: flex; align-items: center; justify-content: center; text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px">0</a>
+</div>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<nav aria-label="Main" style="border-top: 2px solid #3A1C14; background: #3A1C14; padding: 12px 16px 20px; display: flex; flex-direction: column">
+<a href="index.html" style="color: #F7F0E6; text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 40px; padding: 8px 0; border-bottom: 1px solid #6B4A3E">HOME</a>
+<a href="shop.html" style="color: #F7F0E6; text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 40px; padding: 8px 0; border-bottom: 1px solid #6B4A3E">SHOP</a>
+<a href="recipes.html" style="color: #F7F0E6; text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 40px; padding: 8px 0">RECIPES</a>
+</nav>
+</sc-if>
+</header>
+
+<section style="padding: 36px 20px 32px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em">OUR BEAN · PHASEOLUS VULGARIS</div>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 84px; line-height: 0.86; text-transform: uppercase">Meet the<br>Nuña.</h1>
+<span style="align-self: flex-start; font-family: 'DM Mono', monospace; font-size: 15px; background: #D9EE5B; padding: 6px 12px; border: 2px solid #3A1C14; border-radius: 999px">NOON-yah</span>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">A thick-skinned heirloom bean from the high Andes. Most beans need hours of simmering. The Nuña just needs heat — then it pops.</p>
+<div style="position: relative; aspect-ratio: 1 / 1; margin-top: 8px; display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; inset: 6%; background: #E9A23B; border-radius: 50%"></div>
+<svg viewBox="0 0 320 320" role="img" aria-label="Animation: Nuña beans shaking in the heat and popping open" style="position: relative; width: 92%; height: auto; overflow: visible">
+<g class="nb nb-shake "><g class="nb nb-bean "><ellipse cx="110" cy="120" rx="40" ry="31" transform="rotate(-18 110 120)" fill="#FBF7F0" stroke="#3A1C14" stroke-width="5"></ellipse><circle cx="96" cy="110" r="5" fill="#3A1C14"></circle><circle cx="120" cy="128" r="4" fill="#3A1C14"></circle><circle cx="124" cy="104" r="3" fill="#3A1C14"></circle></g></g>
+<g class="nb nb-pop "><path d="M72 130 c-22 -26 6 -52 28 -36 c6 -28 46 -26 50 2 c28 -6 40 26 18 40 c12 24 -16 44 -36 30 c-12 22 -50 14 -48 -10 c-26 4 -34 -22 -12 -26 z" fill="#FBF7F0" stroke="#3A1C14" stroke-width="5" stroke-linejoin="round"></path></g>
+<g class="nb nb-burst "><line x1="52" y1="80" x2="36" y2="64" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="110" y1="58" x2="110" y2="38" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="168" y1="80" x2="184" y2="64" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="174" y1="130" x2="196" y2="132" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="46" y1="130" x2="24" y2="132" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line></g>
+<g class="nb nb-shake d1"><g class="nb nb-bean d1"><ellipse cx="214" cy="128" rx="36" ry="28" transform="rotate(14 214 128)" fill="#FBF7F0" stroke="#3A1C14" stroke-width="5"></ellipse><circle cx="204" cy="118" r="4" fill="#3A1C14"></circle><circle cx="226" cy="136" r="5" fill="#3A1C14"></circle></g></g>
+<g class="nb nb-pop d1"><path d="M176 138 c-22 -26 6 -52 28 -36 c6 -28 46 -26 50 2 c28 -6 40 26 18 40 c12 24 -16 44 -36 30 c-12 22 -50 14 -48 -10 c-26 4 -34 -22 -12 -26 z" fill="#FBF7F0" stroke="#3A1C14" stroke-width="5" stroke-linejoin="round"></path></g>
+<g class="nb nb-burst d1"><line x1="156" y1="88" x2="140" y2="72" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="214" y1="66" x2="214" y2="46" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="272" y1="88" x2="288" y2="72" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="278" y1="138" x2="300" y2="140" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="150" y1="138" x2="128" y2="140" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line></g>
+<g class="nb nb-shake d2"><g class="nb nb-bean d2"><ellipse cx="160" cy="218" rx="42" ry="32" transform="rotate(6 160 218)" fill="#FBF7F0" stroke="#3A1C14" stroke-width="5"></ellipse><circle cx="146" cy="210" r="4" fill="#3A1C14"></circle><circle cx="172" cy="224" r="5" fill="#3A1C14"></circle><circle cx="160" cy="204" r="3" fill="#3A1C14"></circle></g></g>
+<g class="nb nb-pop d2"><path d="M122 228 c-22 -26 6 -52 28 -36 c6 -28 46 -26 50 2 c28 -6 40 26 18 40 c12 24 -16 44 -36 30 c-12 22 -50 14 -48 -10 c-26 4 -34 -22 -12 -26 z" fill="#FBF7F0" stroke="#3A1C14" stroke-width="5" stroke-linejoin="round"></path></g>
+<g class="nb nb-burst d2"><line x1="102" y1="178" x2="86" y2="162" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="160" y1="156" x2="160" y2="136" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="218" y1="178" x2="234" y2="162" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="224" y1="228" x2="246" y2="230" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line><line x1="96" y1="228" x2="74" y2="230" stroke="#3A1C14" stroke-width="5" stroke-linecap="round"></line></g>
+</svg>
+<span class="pop-tag" style="position: absolute; top: 6%; right: 2%; background: #D23A35; color: #FBF7F0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 34px; padding: 2px 14px">POP!</span>
+</div>
+</section>
+
+<section style="background: #3A1C14; color: #F7F0E6; padding: 40px 20px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0 0 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 36px; line-height: 0.95; text-transform: uppercase">The fact sheet.</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px">
+<div style="border-top: 2px solid #F7F0E6; padding-top: 10px; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 24px; line-height: 1; color: #D9EE5B">2–3K m</span><span style="font-size: 13px; line-height: 1.4">High Andes, Peru &amp; Bolivia.</span></div>
+<div style="border-top: 2px solid #F7F0E6; padding-top: 10px; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 24px; line-height: 1; color: #D9EE5B">Pre-Inca</span><span style="font-size: 13px; line-height: 1.4">Older than the Inca.</span></div>
+<div style="border-top: 2px solid #F7F0E6; padding-top: 10px; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 24px; line-height: 1; color: #D9EE5B">~22% protein</span><span style="font-size: 13px; line-height: 1.4">Rich in plant protein.</span></div>
+<div style="border-top: 2px solid #F7F0E6; padding-top: 10px; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 24px; line-height: 1; color: #D9EE5B">33+ kinds</span><span style="font-size: 13px; line-height: 1.4">Grey, red, white.</span></div>
+<div style="border-top: 2px solid #F7F0E6; padding-top: 10px; display: flex; flex-direction: column; gap: 3px"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 24px; line-height: 1; color: #D9EE5B">Only it pops</span><span style="font-size: 13px; line-height: 1.4">It's genetic.</span></div>
+</div>
+</section>
+
+<section style="padding: 48px 20px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em">HOW IT WORKS</div>
+<h2 style="margin: 0 0 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 44px; line-height: 0.95; text-transform: uppercase">How a Nuña pops.</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<li style="border: 2px solid #3A1C14; border-radius: 18px; padding: 18px; background: #F4C9CF; display: flex; gap: 16px; align-items: flex-start"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 48px; line-height: 0.9">01</span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase">Dry bean</span><span style="font-size: 13px; line-height: 1.4">A thick coat traps moisture inside.</span></span></li>
+<li style="border: 2px solid #3A1C14; border-radius: 18px; padding: 18px; background: #E9A23B; display: flex; gap: 16px; align-items: flex-start"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 48px; line-height: 0.9">02</span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase">Dry heat</span><span style="font-size: 13px; line-height: 1.4">Toasted in a hot pan. Pressure builds.</span></span></li>
+<li style="border: 2px solid #3A1C14; border-radius: 18px; padding: 18px; background: #D9EE5B; display: flex; gap: 16px; align-items: flex-start"><span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 48px; line-height: 0.9">03</span><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase">Pop!</span><span style="font-size: 13px; line-height: 1.4">The coat splits, the inside puffs.</span></span></li>
+</ol>
+</section>
+
+<!-- Meet Bini & Bobo -->
+<section style="padding: 48px 0 44px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 0 20px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em">THE FACES ON THE BOX</div>
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 48px; line-height: 0.9; text-transform: uppercase">Meet Bini &amp; Bobo.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Two nuña beans from the Andes. One always has a plan, the other is never in a rush.</p>
+</div>
+<div style="padding: 0 20px; display: flex; flex-direction: column; gap: 12px; margin-top: 6px">
+<div style="display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 22px; background: #FBEFE6">
+<img src="assets/images/char-bini.webp" alt="Bini" style="flex: 0 0 120px; width: 120px; height: auto">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 40px; line-height: 0.9; color: #7A3434">BINI</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.05; color: #8E2A22">Always has a plan.</span>
+<span style="font-size: 14px; line-height: 1.4">Usually already on step three.</span>
+<span style="display: flex; align-items: center; gap: 8px; margin-top: 4px"><img src="assets/images/shades-bini.webp" alt="" aria-hidden="true" style="width: 64px; height: auto"><span style="font-weight: 700; font-size: 13px; color: #7A3434">Sharp shades</span></span>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 22px; background: #FBEFE6">
+<img src="assets/images/char-bobo.webp" alt="Bobo" style="flex: 0 0 120px; width: 120px; height: auto">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 40px; line-height: 0.9; color: #7A3434">BOBO</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; line-height: 1.05; color: #8E2A22">Never in a rush.</span>
+<span style="font-size: 14px; line-height: 1.4">Somehow always gets there.</span>
+<span style="display: flex; align-items: center; gap: 8px; margin-top: 4px"><img src="assets/images/shades-bobo.webp" alt="" aria-hidden="true" style="width: 64px; height: auto"><span style="font-weight: 700; font-size: 13px; color: #7A3434">Oval shades</span></span>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #FBF7F0; border-top: 2px solid #3A1C14; border-bottom: 2px solid #3A1C14; padding: 48px 20px; display: flex; flex-direction: column; gap: 0">
+<h2 style="margin: 0 0 20px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 40px; line-height: 0.95; text-transform: uppercase">From the Andes to your bag.</h2>
+<div style="border-left: 3px solid #3A1C14; padding: 0 0 20px 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em">THEN</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase">Ancient staple</span><span style="font-size: 15px">Grown and toasted for centuries.</span></div>
+<div style="border-left: 3px solid #3A1C14; padding: 0 0 20px 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em">TODAY, IN PERU</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase">Side dish &amp; snack</span><span style="font-size: 15px">Eaten toasted, by the handful.</span></div>
+<div style="border-left: 3px solid #3A1C14; padding: 0 0 20px 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em">ELSEWHERE</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase">Almost unknown</span><span style="font-size: 15px">Hardly anyone has tried one. Yet.</span></div>
+<div style="border-left: 3px solid #D23A35; padding: 0 0 4px 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em">NOW</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; text-transform: uppercase">Beango</span><span style="font-size: 15px">[YOUR SOURCING STORY]</span></div>
+</section>
+
+<section style="padding: 48px 20px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 56px; line-height: 0.9; text-transform: uppercase">Ready to try a Nuña?</h2>
+<img src="assets/images/coconut-2.webp" alt="Bini and Bobo sitting on a pier in the sun with a bag of snacks" style="width: 86%; height: auto; display: block; margin: 0 auto">
+<a href="shop.html" style="text-decoration: none; text-align: center; background: #3A1C14; color: #F7F0E6; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 0.08em; padding: 16px; border-radius: 999px">SHOP NOW</a>
+</section>
+
+<footer style="background: #3A1C14; color: #F7F0E6; padding: 36px 20px 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 44px; line-height: 0.9">BEANGO</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 16px">
+<a href="index.html" style="color: #F7F0E6">Home</a>
+<a href="shop.html" style="color: #F7F0E6">Shop</a>
+<a href="recipes.html" style="color: #F7F0E6">Recipes</a>
+</div>
+<span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.08em">© BEANGO 2026</span>
+</footer>
+
+</div>
+</template>
+<script src="assets/dc-mini.js"></script>
+<script>
+DC.mount(function (DCLogic) {
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { menuOpen: false }; }
+  renderVals() {
+    const A = 'assets/images/';
+    const FLAVORS = [
+      { id: 'strawberry', tag: "BRIGHT", notes: "Ripe strawberry, vanilla cream, toasted oats.", texture: "Chewy oat bar studded with crunchy popped nu\u00f1a.", best: "Breakfast with coffee, or crumbled over yogurt.", meter: [4, 1, 0, 3], type: 'sweet', name: 'Strawberry & Cream', tint: '#F9DDE2', ink: '#9E1F35', moment: 'Slow morning', scene: 'strawberry-2', scene2: 'strawberry-1',
+        story: 'Bini brings the coffee. Bobo takes his time. A slow morning starts with good company.' },
+      { id: 'vanilla', tag: "MELLOW", notes: "Warm vanilla, honeyed oats, a hint of toasted bean.", texture: "Chewy oat bar studded with crunchy popped nu\u00f1a.", best: "A desk break with a latte.", meter: [3, 1, 0, 3], type: 'sweet', name: 'Vanilla', tint: '#FBF0C4', ink: '#4A2A12', moment: 'Morning at the office', scene: 'vanilla-1', scene2: 'vanilla-2',
+        story: 'Bini takes the to-do list. Bobo takes a coffee break. Even busy days need a little sweetness.' },
+      { id: 'chocolate', tag: "RICH", notes: "Dark cocoa, roasted nu\u00f1a, a pinch of sea salt.", texture: "Chewy oat bar studded with crunchy popped nu\u00f1a.", best: "Before or after a workout.", meter: [3, 2, 0, 3], type: 'sweet', name: 'Chocolate', tint: '#EAD8CD', ink: '#4A2016', moment: 'Workout', scene: 'chocolate-1', scene2: 'chocolate-2',
+        story: 'Bini runs the laps. Bobo keeps time. After the workout, they both make a beeline for the sauna.' },
+      { id: 'coconut', tag: "SUNNY", notes: "Toasted coconut, light caramel, crisp oats.", texture: "Chewy oat bar studded with crunchy popped nu\u00f1a.", best: "Picnics, beach days, long walks.", meter: [3, 1, 0, 3], type: 'sweet', name: 'Coconut', tint: '#D6ECF8', ink: '#1F4E79', moment: 'Sunny day', scene: 'coconut-1', scene2: 'coconut-2',
+        story: 'Bini brings the shade. Bobo packs the snacks. After a picnic, they find a sunny spot on the pier.' },
+      { id: 'bbq', tag: "SMOKY", notes: "Smoked paprika, tomato, a little garlic and onion.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "Movie night, by the handful.", meter: [2, 3, 1, 5], type: 'savory', name: 'Smoky BBQ', tint: '#EBD3D8', ink: '#6B1E2C', moment: 'Movie night', scene: 'bbq-1', scene2: 'bbq-2',
+        story: 'Bini picks the movie. Bobo calls dibs on the sofa.' },
+      { id: 'seaweed', tag: "CLEAN", notes: "Ocean sea salt and roasted nori.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "On the go, or over rice and salads.", meter: [0, 4, 0, 5], type: 'savory', name: 'Sea Salt & Seaweed', tint: '#D5DFEA', ink: '#1E3A5F', moment: 'On the go', scene: 'seaweed-1', scene2: 'seaweed-2',
+        story: 'Bini is running late. Bobo is already on his board. Crispy beans with sea salt and roasted seaweed.' },
+      { id: 'garlic', tag: "SAVORY", notes: "Roasted garlic, garden herbs, a buttery finish.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "Over pasta and soup, or straight from the pack.", meter: [0, 3, 0, 5], type: 'savory', name: 'Garlic', tint: '#D9E6DA', ink: '#24503A', moment: 'Cooking', scene: 'garlic-pan', scene2: 'garlic-pot',
+        story: 'Bini flips the pan. Bobo sets the table. Dinner can wait one more handful.' },
+      { id: 'chili', tag: "HAS A KICK", notes: "Chili powder, warm spices, a touch of sweetness.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "With drinks, or over avocado toast.", meter: [1, 3, 4, 5], type: 'savory', name: 'Savory Chili', tint: '#F3D6CF', ink: '#8E2A22', moment: 'Drinks', scene: 'chili-cheers', scene2: 'chili-2',
+        story: 'Bini pours. Bobo makes the toast. A little heat for a long night.' }
+    ].map((f) => {
+      const sweet = f.type === 'sweet';
+      return { ...f,
+        front: A + f.id + '-front.webp', back: A + f.id + '-back.webp', wrap: A + f.id + '-wrap.webp', side: A + f.id + '-sideB.webp',
+        sceneImg: A + f.scene + '.webp', scene2Img: A + f.scene2 + '.webp',
+        short: f.story.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.'),
+        line: sweet ? 'Granola Bars' : 'Popped Bean Snacks',
+        lineUpper: sweet ? 'GRANOLA BARS' : 'POPPED BEAN SNACKS',
+        size: sweet ? '6 bars per box' : '4 packs × 15 g · Net wt 60 g',
+        howto: sweet ? 'On the go, or crumbled over yogurt.' : 'By the handful, or over a salad.',
+        madeWith: sweet ? 'Rolled oats and popped nuña beans, pressed into a bar.' : 'Whole nuña beans, popped with dry heat — never fried — then seasoned.',
+        meterRows: ['Sweet', 'Salty', 'Spicy', 'Crunch'].map((label, i) => ({ label, dots: [0, 1, 2, 3, 4].map((d) => ({ on: d < f.meter[i] ? '#3A1C14' : 'transparent' })) })) };
+    });
+    return {
+      flavors: FLAVORS,
+      menuOpen: this.state.menuOpen,
+      menuLabel: this.state.menuOpen ? 'Close menu' : 'Open menu',
+      toggle: () => this.setState({ menuOpen: !this.state.menuOpen })
+    };
+  }
+}
+
+return Component;
+});
+</script>
+</body>
+</html>
