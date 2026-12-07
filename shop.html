@@ -4,10 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beango — Shop</title>
-<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="fonts.css">
 <style>
 body{margin:0;background:#F7F0E6}
 a{color:#3A1C14}a:hover{color:#B0302B}
+
+@keyframes bb-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes bb-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes bb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bb-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes bb-pop{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1)}}
+.anim-bob{animation:bb-bob 2.8s ease-in-out infinite}
+.anim-sway{animation:bb-sway 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.anim-float{animation:bb-float 3.6s ease-in-out infinite}
+.anim-in{animation:bb-in .7s cubic-bezier(.2,.8,.2,1) both}
+.tap{transition:transform .18s ease}
+.tap:active{transform:scale(.96)}
+@media (hover:hover){.tap:hover{transform:translateY(-3px) rotate(-1deg)}}
+@media (prefers-reduced-motion: reduce){.anim-bob,.anim-sway,.anim-float,.anim-in{animation:none}.tap,.tap:hover{transition:none;transform:none}}
 </style>
 <style>body{margin:0;background:#E8DECF}#app{display:flex;justify-content:center}</style>
 </head>
@@ -39,7 +53,7 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 <sc-if value="{{showList}}" hint-placeholder-val="{{true}}">
 <section style="padding: 28px 20px 10px; display: flex; flex-direction: column; gap: 8px">
 <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em">SHOP ALL · 8 FLAVORS</div>
-<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 52px; line-height: 0.9; text-transform: uppercase">Pick your pace.</h1>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 52px; line-height: 0.9; text-transform: uppercase">Pick your pace.</h1><img src="stk-08.webp" alt="" aria-hidden="true" class="anim-sway" style="width: 130px; height: auto; flex: none"></div>
 </section>
 <div role="tablist" aria-label="Filter products" style="display: flex; gap: 8px; overflow-x: auto; padding: 6px 20px 16px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
@@ -50,8 +64,8 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="8">
 <article style="display: flex; flex-direction: column; gap: 6px">
-<button type="button" onClick="{{p.open}}" aria-label="View {{p.name}}" style="height: 200px; border: none; border-radius: 20px; background: {{p.tint}}; display: flex; align-items: center; justify-content: center; padding: 14px; box-sizing: border-box; cursor: pointer">
-<img src="{{p.front}}" alt="{{p.name}} box" style="max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(58,28,20,0.25))">
+<button type="button" onClick="{{p.open}}" aria-label="View {{p.name}}" class="tap" style="aspect-ratio: 1 / 1; width: 100%; border: none; border-radius: 20px; background: {{p.tint}}; display: block; padding: 0; overflow: hidden; cursor: pointer">
+<img src="{{p.hero}}" alt="{{p.name}}, {{p.line}}" style="width: 100%; height: 100%; object-fit: contain; display: block">
 </button>
 <span style="font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.06em; padding: 0 2px">{{p.lineUpper}}</span>
 <button type="button" onClick="{{p.open}}" style="text-align: left; padding: 0 2px; border: none; background: none; color: #3A1C14; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 20px; line-height: 1; text-transform: uppercase; cursor: pointer">{{p.name}}</button>
@@ -62,9 +76,11 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 </div>
 </section>
 <section style="padding: 8px 20px 40px; display: flex; flex-direction: column; gap: 12px">
-<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 34px; line-height: 0.95; text-transform: uppercase">Bundles</h2>
+<img src="stk-12.webp" alt="" aria-hidden="true" class="anim-sway" style="width: 200px; height: auto; align-self: center; margin: 4px 0 6px">
+<h2 style="margin: 0; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 34px; line-height: 0.95; text-transform: uppercase">Bundles</h2>
+<p style="margin: 0 0 4px; text-align: center; font-size: 14px">One of each. Nothing more, nothing less.</p>
 <sc-for list="{{bundles}}" as="b" hint-placeholder-count="3">
-<div style="border-radius: 22px; background: #DACBBE; overflow: hidden; display: flex; flex-direction: column">
+<div style="border-radius: 22px; background: #F0E8DC; overflow: hidden; display: flex; flex-direction: column">
 <img src="{{b.img}}" alt="{{b.name}} bundle: {{b.desc}}" style="width: 100%; height: auto; display: block">
 <div style="padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
@@ -88,12 +104,12 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 <div style="display: flex; gap: 16px; overflow-x: auto; padding: 18px 20px 8px; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none; align-items: center">
 <sc-for list="{{o.gallery}}" as="g" hint-placeholder-count="4">
 <figure style="margin: 0; flex: 0 0 {{g.w}}; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 8px">
-<img src="{{g.src}}" alt="{{g.alt}}" style="width: 100%; height: auto; filter: drop-shadow(0 12px 16px rgba(58,28,20,0.25))">
+<img src="{{g.src}}" alt="{{g.alt}}" style="width: 100%; height: auto; filter: {{g.fx}}">
 <figcaption style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #3A1C14">{{g.label}}</figcaption>
 </figure>
 </sc-for>
 </div>
-<div style="padding: 0 20px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #3A1C14">SWIPE FOR BACK &amp; WRAPPER ➛</div>
+<div style="padding: 0 20px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #3A1C14">SWIPE FOR MORE ➛</div>
 </section>
 
 <section style="padding: 22px 20px 8px; display: flex; flex-direction: column; gap: 10px">
@@ -113,6 +129,15 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 </div>
 </section>
 
+<sc-if value="{{hasSibling}}" hint-placeholder-val="{{false}}">
+<div style="padding: 14px 20px 0">
+<button type="button" onClick="{{sibOpen}}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 10px 14px; border: 2px solid #3A1C14; border-radius: 18px; background: #FBF7F0; color: #3A1C14; cursor: pointer; text-align: left">
+<img src="{{sibImg}}" alt="" aria-hidden="true" style="width: 54px; height: 64px; object-fit: contain">
+<span style="flex: 1; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 19px; text-transform: uppercase">{{sibLabel}}</span>
+<span aria-hidden="true" style="font-size: 18px">➛</span>
+</button>
+</div>
+</sc-if>
 <section style="margin: 24px 20px 0; padding: 20px; border-radius: 20px; background: {{o.tint}}; display: flex; flex-direction: column; gap: 14px">
 <span style="font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em">TASTING NOTES</span>
 <p style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 28px; line-height: 1.05; text-transform: uppercase; color: {{o.ink}}">{{o.notes}}</p>
@@ -156,7 +181,7 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 <div style="display: flex; gap: 12px; overflow-x: auto; padding: 0 20px 6px; scrollbar-width: none">
 <sc-for list="{{others}}" as="p" hint-placeholder-count="3">
 <button type="button" onClick="{{p.open}}" style="flex: 0 0 140px; border: none; background: none; padding: 0; text-align: left; color: #3A1C14; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
-<span style="height: 140px; border-radius: 18px; background: {{p.tint}}; display: flex; align-items: center; justify-content: center; padding: 12px; box-sizing: border-box"><img src="{{p.front}}" alt="{{p.name}} box" style="max-width: 100%; max-height: 100%; object-fit: contain"></span>
+<span style="height: 140px; border-radius: 18px; background: {{p.tint}}; display: flex; align-items: center; justify-content: center; padding: 0; overflow: hidden; box-sizing: border-box"><img src="{{p.hero}}" alt="{{p.name}}" style="width: 100%; height: 100%; object-fit: contain"></span>
 <span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 17px; line-height: 1; text-transform: uppercase">{{p.name}}</span>
 </button>
 </sc-for>
@@ -165,6 +190,7 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 </sc-if>
 
 <footer style="background: #3A1C14; color: #F7F0E6; padding: 36px 20px 100px; display: flex; flex-direction: column; gap: 16px">
+<img src="beach-real.webp" alt="" aria-hidden="true" class="anim-float" style="width: 100%; max-width: 320px; height: auto">
 <span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 44px; line-height: 0.9">BEANGO</span>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 16px">
 <a href="index.html" style="color: #F7F0E6">Home</a>
@@ -181,7 +207,7 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 
 </div>
 </template>
-<script src="assets/dc-mini.js"></script>
+<script src="dc-mini.js"></script>
 <script>
 DC.mount(function (DCLogic) {
 
@@ -189,11 +215,11 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     let openId = null;
-    try { const m = /#p-([a-z]+)/.exec(window.location.hash || ''); if (m) openId = m[1]; } catch (e) {}
+    try { const m = /#p-([a-z-]+)/.exec(window.location.hash || ''); if (m) openId = m[1]; } catch (e) {}
     this.state = { filter: 'all', cart: {}, menuOpen: false, openId: openId, qty: 1 };
   }
   renderVals() {
-    const A = 'assets/images/';
+    const A = '';
     const FLAVORS = [
       { id: 'strawberry', tag: "BRIGHT", notes: "Ripe strawberry, vanilla cream, toasted oats.", texture: "Chewy oat bar studded with crunchy popped nu\u00f1a.", best: "Breakfast with coffee, or crumbled over yogurt.", meter: [4, 1, 0, 3], type: 'sweet', name: 'Strawberry & Cream', tint: '#F9DDE2', ink: '#9E1F35', moment: 'Slow morning', scene: 'strawberry-2', scene2: 'strawberry-1',
         story: 'Bini brings the coffee. Bobo takes his time. A slow morning starts with good company.' },
@@ -203,30 +229,51 @@ class Component extends DCLogic {
         story: 'Bini runs the laps. Bobo keeps time. After the workout, they both make a beeline for the sauna.' },
       { id: 'coconut', tag: "SUNNY", notes: "Toasted coconut, light caramel, crisp oats.", texture: "Chewy oat bar studded with crunchy popped nu\u00f1a.", best: "Picnics, beach days, long walks.", meter: [3, 1, 0, 3], type: 'sweet', name: 'Coconut', tint: '#D6ECF8', ink: '#1F4E79', moment: 'Sunny day', scene: 'coconut-1', scene2: 'coconut-2',
         story: 'Bini brings the shade. Bobo packs the snacks. After a picnic, they find a sunny spot on the pier.' },
-      { id: 'bbq', tag: "SMOKY", notes: "Smoked paprika, tomato, a little garlic and onion.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "Movie night, by the handful.", meter: [2, 3, 1, 5], type: 'savory', name: 'Smoky BBQ', tint: '#EBD3D8', ink: '#6B1E2C', moment: 'Movie night', scene: 'bbq-1', scene2: 'bbq-2',
+      { id: 'bbq', tag: "SMOKY", notes: "Smoked paprika, tomato, a little garlic and onion.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "Movie night, by the handful.", meter: [2, 3, 1, 5], type: 'savory', name: 'Smoky BBQ', tint: '#EFE2CF', ink: '#6E2330', moment: 'Movie night', scene: 'bbq-1', scene2: 'bbq-2',
         story: 'Bini picks the movie. Bobo calls dibs on the sofa.' },
-      { id: 'seaweed', tag: "CLEAN", notes: "Ocean sea salt and roasted nori.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "On the go, or over rice and salads.", meter: [0, 4, 0, 5], type: 'savory', name: 'Sea Salt & Seaweed', tint: '#D5DFEA', ink: '#1E3A5F', moment: 'On the go', scene: 'seaweed-1', scene2: 'seaweed-2',
+      { id: 'seaweed', tag: "CLEAN", notes: "Ocean sea salt and roasted nori.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "On the go, or over rice and salads.", meter: [0, 4, 0, 5], type: 'savory', name: 'Sea Salt & Seaweed', tint: '#DDEBC6', ink: '#1F4E86', moment: 'On the go', scene: 'seaweed-1', scene2: 'seaweed-2',
         story: 'Bini is running late. Bobo is already on his board. Crispy beans with sea salt and roasted seaweed.' },
-      { id: 'garlic', tag: "SAVORY", notes: "Roasted garlic, garden herbs, a buttery finish.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "Over pasta and soup, or straight from the pack.", meter: [0, 3, 0, 5], type: 'savory', name: 'Garlic', tint: '#D9E6DA', ink: '#24503A', moment: 'Cooking', scene: 'garlic-pan', scene2: 'garlic-pot',
+      { id: 'garlic', tag: "SAVORY", notes: "Roasted garlic, garden herbs, a buttery finish.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "Over pasta and soup, or straight from the pack.", meter: [0, 3, 0, 5], type: 'savory', name: 'Garlic Herb', tint: '#E7DDEC', ink: '#24503A', moment: 'Cooking', scene: 'garlic-pan', scene2: 'garlic-pot',
         story: 'Bini flips the pan. Bobo sets the table. Dinner can wait one more handful.' },
-      { id: 'chili', tag: "HAS A KICK", notes: "Chili powder, warm spices, a touch of sweetness.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "With drinks, or over avocado toast.", meter: [1, 3, 4, 5], type: 'savory', name: 'Savory Chili', tint: '#F3D6CF', ink: '#8E2A22', moment: 'Drinks', scene: 'chili-cheers', scene2: 'chili-2',
+      { id: 'chili', tag: "HAS A KICK", notes: "Chili powder, warm spices, a touch of sweetness.", texture: "Light, airy crunch. Like popcorn, but a bean.", best: "With drinks, or over avocado toast.", meter: [1, 3, 4, 5], type: 'savory', name: 'Savory Chili', tint: '#F8E6B2', ink: '#A32020', moment: 'Drinks', scene: 'chili-cheers', scene2: 'chili-2',
         story: 'Bini pours. Bobo makes the toast. A little heat for a long night.' }
     ].map((f) => {
       const sweet = f.type === 'sweet';
       return { ...f,
-        front: A + f.id + '-front.webp', back: A + f.id + '-back.webp', wrap: A + f.id + '-wrap.webp', side: A + f.id + '-sideB.webp',
+        front: sweet ? A + f.id + '-front.webp' : A + f.id + '-boxfront.webp',
+        hero: A + f.id + '-hero.webp',
+        gallery: sweet ? [
+          { src: A + f.id + '-hero.webp', label: 'BOX + SINGLE BAR', w: '300px' },
+          { src: A + f.id + '-front.webp', label: 'BOX · FRONT', w: '240px' },
+          { src: A + f.id + '-wrap.webp', label: 'SINGLE BAR', w: '300px' },
+          { src: A + f.id + '-back.webp', label: 'BOX · BACK', w: '240px' },
+          { src: A + f.id + '-sideB.webp', label: 'HOW TO EAT', w: '110px' }
+        ] : [
+          { src: A + f.id + '-hero.webp', label: 'BOX + SINGLE POUCH', w: '300px' },
+          { src: A + f.id + '-boxfront.webp', label: 'BOX · FRONT', w: '170px' },
+          { src: A + f.id + '-display.webp', label: 'OPEN BOX · 8 POUCHES', w: '230px' },
+          { src: A + f.id + '-pouch.webp', label: 'SINGLE POUCH · 15 G', w: '140px' },
+          { src: A + f.id + '-pouchback.webp', label: 'POUCH · BACK', w: '140px' }
+        ],
         sceneImg: A + f.scene + '.webp', scene2Img: A + f.scene2 + '.webp',
         short: f.story.split('. ').slice(0, 2).join('. ').replace(/\.?$/, '.'),
         line: sweet ? 'Granola Bars' : 'Popped Bean Snacks',
         lineUpper: sweet ? 'GRANOLA BARS' : 'POPPED BEAN SNACKS',
-        size: sweet ? '6 bars per box' : '4 packs × 15 g · Net wt 60 g',
+        size: sweet ? '6 bars per box' : '8 pouches × 15 g · Net wt 120 g',
         howto: sweet ? 'On the go, or crumbled over yogurt.' : 'By the handful, or over a salad.',
         madeWith: sweet ? 'Rolled oats and popped nuña beans, pressed into a bar.' : 'Whole nuña beans, popped with dry heat — never fried — then seasoned.',
         meterRows: ['Sweet', 'Salty', 'Spicy', 'Crunch'].map((label, i) => ({ label, dots: [0, 1, 2, 3, 4].map((d) => ({ on: d < f.meter[i] ? '#3A1C14' : 'transparent' })) })) };
     });
+    const JARS = FLAVORS.filter((f) => f.type === 'savory').map((f) => ({ ...f,
+      id: 'jar-' + f.id, type: 'jar', base: f.id,
+      line: 'Popped Bean Snacks · Jar', lineUpper: 'POPPED BEAN SNACKS · JAR',
+      front: A + f.id + '-jar.webp', hero: A + 'jar-' + f.id + '-hero.webp', size: 'Resealable jar · [Net wt TBD]',
+      howto: 'Keep it on the shelf or the desk. Reseal after every handful.',
+      gallery: [ { src: A + 'jar-' + f.id + '-hero.webp', label: 'JAR', w: '300px' } ] }));
+    const ALL = FLAVORS.concat(JARS);
     const { filter, cart, menuOpen, openId, qty } = this.state;
     const openP = (id) => () => { this.setState({ openId: id, qty: 1 }); try { window.scrollTo(0, 0); } catch (e) {} };
-    const products = FLAVORS
+    const products = ALL
       .filter((p) => filter === 'all' || p.type === filter)
       .map((p) => {
         const q = cart[p.id] || 0;
@@ -235,22 +282,19 @@ class Component extends DCLogic {
           btnBg: q > 0 ? '#D9EE5B' : '#3A1C14', btnFg: q > 0 ? '#3A1C14' : '#F7F0E6',
           add: () => this.setState({ cart: { ...this.state.cart, [p.id]: (this.state.cart[p.id] || 0) + 1 } }) };
       });
-    const tabs = [ { id: 'all', label: 'All' }, { id: 'sweet', label: 'Granola bars' }, { id: 'savory', label: 'Popped snacks' } ].map((t) => ({
+    const tabs = [ { id: 'all', label: 'All' }, { id: 'sweet', label: 'Granola bars' }, { id: 'savory', label: 'Popped snacks' }, { id: 'jar', label: 'Jars' } ].map((t) => ({
       ...t, selected: filter === t.id ? 'true' : 'false',
       bg: filter === t.id ? '#3A1C14' : '#FBF7F0', fg: filter === t.id ? '#F7F0E6' : '#3A1C14',
       pick: () => this.setState({ filter: t.id }) }));
-    const found = FLAVORS.find((f) => f.id === openId) || null;
-    const o = found ? { ...found, momentUpper: found.moment.toUpperCase(), gallery: [
-      { src: found.front, alt: found.name + ' box, front', label: 'BOX · FRONT', w: '230px' },
-      { src: found.wrap, alt: found.name + ' wrapper', label: 'SINGLE PACK', w: '290px' },
-      { src: found.back, alt: found.name + ' box, back', label: 'BOX · BACK', w: '230px' },
-      { src: found.side, alt: found.name + ' box, side', label: 'HOW TO EAT', w: '96px' }
-    ] } : { gallery: [] };
-    const others = found ? FLAVORS.filter((f) => f.type === found.type && f.id !== found.id).map((f) => ({ ...f, open: openP(f.id) })) : [];
+    const found = ALL.find((f) => f.id === openId) || null;
+    const o = found ? { ...found, momentUpper: found.moment.toUpperCase(), gallery: found.gallery.map((g) => ({ ...g, alt: found.name + ', ' + g.label.toLowerCase(), fx: /hero/.test(g.src) ? 'none' : 'drop-shadow(0 12px 16px rgba(58,28,20,0.25))' })) } : { gallery: [] };
+    const others = found ? ALL.filter((f) => f.type === found.type && f.id !== found.id).map((f) => ({ ...f, open: openP(f.id) })) : [];
+    const sibling = found && found.type === 'savory' ? JARS.find((j) => j.base === found.id) : (found && found.type === 'jar' ? FLAVORS.find((f) => f.id === found.base) : null);
     const bundles = [
-      { id: 'b-sweet', name: 'Sweet Four', desc: 'One box of every granola bar.', img: A + 'bundle-sweet.webp', items: FLAVORS.filter((f) => f.type === 'sweet') },
-      { id: 'b-savory', name: 'Savory Four', desc: 'One box of every popped snack.', img: A + 'bundle-savory.webp', items: FLAVORS.filter((f) => f.type === 'savory') },
-      { id: 'b-all', name: 'The Whole Gang', desc: 'All 8 flavors in one box.', img: A + 'bundle-all.webp', items: FLAVORS }
+      { id: 'b-sweet', name: 'Sweet Four', desc: '4 boxes: one of each granola bar flavor.', img: A + 'bundle-sweet4.webp' },
+      { id: 'b-savory', name: 'Savory Four', desc: '4 boxes: one of each popped snack flavor.', img: A + 'bundle-savory4.webp' },
+      { id: 'b-jar', name: 'Jar Four', desc: '4 jars: one of each popped snack flavor.', img: A + 'bundle-jar4.webp' },
+      { id: 'b-all', name: 'The Whole Gang', desc: '8 boxes: one of every flavor, sweet and savory.', img: A + 'bundle-all8.webp' }
     ].map((b) => { const q = cart[b.id] || 0; return { ...b,
       btn: q > 0 ? 'IN BAG · ' + q : 'ADD BUNDLE', btnBg: q > 0 ? '#D9EE5B' : '#3A1C14', btnFg: q > 0 ? '#3A1C14' : '#F7F0E6',
       add: () => this.setState({ cart: { ...this.state.cart, [b.id]: (this.state.cart[b.id] || 0) + 1 } }) }; });
@@ -258,6 +302,7 @@ class Component extends DCLogic {
     const inBag = found ? (cart[found.id] || 0) : 0;
     return {
       products, tabs, bundles, cartCount, hasCart: cartCount > 0,
+      hasSibling: !!sibling, sibLabel: sibling ? (sibling.type === 'jar' ? 'Also in a jar' : 'Also in a box of 8 pouches') : '', sibImg: sibling ? sibling.front : '', sibOpen: sibling ? openP(sibling.id) : null,
       showList: !found, hasOpen: !!found, o, others, qty,
       addLabel: inBag > 0 ? 'ADD MORE · ' + inBag + ' IN BAG' : 'ADD TO BAG',
       inc: () => this.setState({ qty: this.state.qty + 1 }),
