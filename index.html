@@ -14,6 +14,22 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 @keyframes bb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes bb-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes bb-pop{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1)}}
+
+@keyframes bb-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee{display:flex;width:max-content;animation:bb-marquee 22s linear infinite}
+.marquee.slow{animation-duration:34s}
+.reveal{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+html.js-reveal .reveal{opacity:0;transform:translateY(22px)}
+html.js-reveal .reveal.in{opacity:1;transform:none}
+html.js-reveal .reveal.in.now{transition:none}
+@keyframes bb-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.wiggle:active{animation:bb-wiggle .35s ease}
+@keyframes bb-press{0%{transform:scale(1)}40%{transform:scale(.9)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+.press:active{animation:bb-press .3s ease}
+@media (prefers-reduced-motion: reduce){.marquee{animation:none}html.js-reveal .reveal{opacity:1;transform:none}.wiggle:active,.press:active{animation:none}}
+
+.noscroll,[style*="overflow-x: auto"]{scrollbar-width:none;-ms-overflow-style:none}
+.noscroll::-webkit-scrollbar,[style*="overflow-x: auto"]::-webkit-scrollbar{display:none;height:0}
 .anim-bob{animation:bb-bob 2.8s ease-in-out infinite}
 .anim-sway{animation:bb-sway 3.2s ease-in-out infinite;transform-origin:50% 90%}
 .anim-float{animation:bb-float 3.6s ease-in-out infinite}
@@ -33,9 +49,9 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 
 <!-- Top bar -->
 <header style="position: sticky; top: 0; z-index: 5; background: #F7F0E6; border-bottom: 2px solid #3A1C14">
-<div style="background: #3A1C14; color: #F7F0E6; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-align: center; padding: 8px 12px">FREE SHIPPING OVER [THRESHOLD]</div>
+<div style="background: #3A1C14; color: #F7F0E6; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.06em; padding: 8px 0; overflow: hidden; white-space: nowrap"><div class="marquee slow" aria-label="Free shipping over [threshold]"><span style="padding-right: 6px">FREE SHIPPING OVER [THRESHOLD] ✦ POPPED, NEVER FRIED ✦ 8 FLAVORS ✦ MEET BINI &amp; BOBO ✦ FREE SHIPPING OVER [THRESHOLD] ✦ POPPED, NEVER FRIED ✦ 8 FLAVORS ✦ MEET BINI &amp; BOBO ✦ </span><span aria-hidden="true" style="padding-right: 6px">FREE SHIPPING OVER [THRESHOLD] ✦ POPPED, NEVER FRIED ✦ 8 FLAVORS ✦ MEET BINI &amp; BOBO ✦ FREE SHIPPING OVER [THRESHOLD] ✦ POPPED, NEVER FRIED ✦ 8 FLAVORS ✦ MEET BINI &amp; BOBO ✦ </span></div></div>
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 16px">
-<button type="button" onClick="{{toggle}}" aria-label="{{menuLabel}}" style="width: 44px; height: 44px; border: 2px solid #3A1C14; border-radius: 50%; background: #FBF7F0; color: #3A1C14; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<button type="button" class="press" onClick="{{toggle}}" aria-label="{{menuLabel}}" style="width: 44px; height: 44px; border: 2px solid #3A1C14; border-radius: 50%; background: #FBF7F0; color: #3A1C14; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="#3A1C14" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="17" y2="6"></line><line x1="3" y1="14" x2="17" y2="14"></line></g></svg>
 </button>
 <a href="index.html" aria-label="Beango home" style="text-decoration: none; display: inline-block; background: #3A1C14; padding: 2px 14px; transform: skewX(-10deg)"><span style="display: inline-block; transform: skewX(10deg); font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 28px; line-height: 1.1; color: #F7F0E6">BEANGO</span></a>
@@ -65,8 +81,8 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 
 <!-- Ticker -->
 <div style="background: #3A1C14; color: #F7F0E6; overflow: hidden">
-<div style="display: flex; gap: 14px; white-space: nowrap; padding: 12px 20px; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 20px; text-transform: uppercase">
-<sc-for list="{{flavors}}" as="f" hint-placeholder-count="8"><span>{{f.name}}</span><span style="color: #D9EE5B">✦</span></sc-for>
+<div class="marquee" style="gap: 14px; white-space: nowrap; padding: 12px 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 20px; text-transform: uppercase">
+<sc-for list="{{ticker}}" as="f" hint-placeholder-count="16"><span aria-hidden="{{f.dup}}">{{f.name}}</span><span aria-hidden="true" style="color: #D9EE5B">✦</span></sc-for>
 </div>
 </div>
 
@@ -79,7 +95,7 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 </div>
 <div style="display: flex; gap: 14px; overflow-x: auto; padding: 4px 20px 14px; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none">
 <sc-for list="{{l.items}}" as="f" hint-placeholder-count="4">
-<a href="shop.html#p-{{f.id}}" class="tap" style="flex: 0 0 248px; scroll-snap-align: start; text-decoration: none; color: #3A1C14; display: flex; flex-direction: column; gap: 10px">
+<a href="shop.html#p-{{f.id}}" class="tap reveal" data-rk="c-{{f.id}}" style="flex: 0 0 248px; scroll-snap-align: start; text-decoration: none; color: #3A1C14; display: flex; flex-direction: column; gap: 10px">
 <span style="position: relative; height: 248px; border-radius: 24px; background: {{f.tint}}; display: block; overflow: hidden">
 <img src="{{f.hero}}" alt="{{f.name}}, {{f.line}}" style="width: 100%; height: 100%; object-fit: contain; display: block">
 </span>
@@ -114,7 +130,7 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 </div>
 <div style="display: flex; gap: 12px; overflow-x: auto; padding: 4px 20px 8px; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none">
 <sc-for list="{{teaser}}" as="r" hint-placeholder-count="4">
-<a href="recipes.html" style="flex: 0 0 220px; min-height: 170px; box-sizing: border-box; scroll-snap-align: start; text-decoration: none; color: {{r.ink}}; background: {{r.tint}}; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+<a href="recipes.html" class="tap reveal" data-rk="r-{{r.id}}" style="flex: 0 0 220px; min-height: 170px; box-sizing: border-box; scroll-snap-align: start; text-decoration: none; color: {{r.ink}}; background: {{r.tint}}; border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
 <img src="{{r.img}}" alt="" aria-hidden="true" style="width: 100%; height: 96px; object-fit: contain">
 <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; color: #3A1C14">NO. {{r.no}} · WITH {{r.flavorUpper}}</span>
 <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 24px; line-height: 1; text-transform: uppercase">{{r.title}}</span>
@@ -126,7 +142,7 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 
 <!-- Newsletter -->
 <section style="background: #D9EE5B; border-top: 2px solid #3A1C14; padding: 44px 20px; display: flex; flex-direction: column; gap: 14px">
-<img src="stk-11.webp" alt="" aria-hidden="true" class="anim-sway" style="width: 150px; height: auto; flex: none; align-self: flex-end; margin-bottom: -8px">
+<img src="stk-11.webp" alt="" aria-hidden="true" class="anim-sway wiggle" style="width: 150px; height: auto; flex: none; align-self: flex-end; margin-bottom: -8px">
 <h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 38px; line-height: 0.95; text-transform: uppercase">Friends let friends know about new flavors.</h2>
 <label for="m-email" style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.1em">EMAIL</label>
 <input id="m-email" type="email" placeholder="you@email.com" style="min-height: 52px; border: 2px solid #3A1C14; border-radius: 999px; padding: 0 20px; font-size: 17px; font-family: 'Barlow', sans-serif; background: #FBF7F0; color: #3A1C14">
@@ -135,7 +151,7 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 
 <!-- Footer -->
 <footer style="background: #3A1C14; color: #F7F0E6; padding: 44px 20px 32px; display: flex; flex-direction: column; gap: 24px">
-<img src="beach-real.webp" alt="" aria-hidden="true" class="anim-float" style="width: 100%; max-width: 320px; height: auto">
+<img src="foot-04.webp" alt="" aria-hidden="true" class="anim-float wiggle" style="width: 100%; max-width: 330px; height: auto; transform-origin: 50% 80%">
 <span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 56px; line-height: 0.9">BEANGO</span>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; font-size: 16px">
 <a href="shop.html" style="color: #F7F0E6">Shop</a>
@@ -227,7 +243,7 @@ class Component extends DCLogic {
     ];
     const teaser = RECIPES.map((r, i) => ({ ...r, no: '0' + (i + 1), tint: by[r.flavor].tint, ink: by[r.flavor].ink, flavorUpper: by[r.flavor].name.toUpperCase(), list: r.ingredients.join(' · '), img: A + 'rx-' + r.art + '.webp' }));
     return {
-      flavors: FLAVORS, lines, teaser, cartCount: 0,
+      flavors: FLAVORS, lines, ticker: FLAVORS.map((f) => ({ name: f.name, dup: 'false' })).concat(FLAVORS.map((f) => ({ name: f.name, dup: 'true' }))), teaser, cartCount: 0,
       menuOpen: this.state.menuOpen,
       menuLabel: this.state.menuOpen ? 'Close menu' : 'Open menu',
       toggle: () => this.setState({ menuOpen: !this.state.menuOpen })

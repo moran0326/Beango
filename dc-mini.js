@@ -56,6 +56,31 @@
     this.__render();
   };
   DCLogic.prototype.forceUpdate = function () { this.__render(); };
+  // iOS Safari only applies :active styles when a touch listener exists
+  document.addEventListener('touchstart', function () {}, { passive: true });
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var seen = {}, io = null;
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    io = new IntersectionObserver(function (entries) {
+      var batch = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, k = el.getAttribute('data-rk');
+        el.style.transitionDelay = (batch++ * 70) + 'ms';
+        el.classList.add('in'); if (k) seen[k] = 1; io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  }
+  function wireReveal(root) {
+    if (!io) return;
+    root.querySelectorAll('.reveal').forEach(function (el) {
+      var k = el.getAttribute('data-rk');
+      if (k && seen[k]) { el.classList.add('in', 'now'); return; }
+      io.observe(el);
+    });
+  }
   window.DC = {
     mount: function (factory) {
       var Component = factory(DCLogic);
@@ -67,6 +92,7 @@
         var frag = document.createDocumentFragment();
         renderChildren(tpl, comp.renderVals() || {}, frag);
         app.replaceChildren(frag);
+        wireReveal(app);
         window.scrollTo(0, y);
       };
       comp.__render();

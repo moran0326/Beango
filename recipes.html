@@ -14,6 +14,22 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 @keyframes bb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes bb-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes bb-pop{0%{transform:scale(1)}40%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1)}}
+
+@keyframes bb-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee{display:flex;width:max-content;animation:bb-marquee 22s linear infinite}
+.marquee.slow{animation-duration:34s}
+.reveal{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+html.js-reveal .reveal{opacity:0;transform:translateY(22px)}
+html.js-reveal .reveal.in{opacity:1;transform:none}
+html.js-reveal .reveal.in.now{transition:none}
+@keyframes bb-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.wiggle:active{animation:bb-wiggle .35s ease}
+@keyframes bb-press{0%{transform:scale(1)}40%{transform:scale(.9)}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+.press:active{animation:bb-press .3s ease}
+@media (prefers-reduced-motion: reduce){.marquee{animation:none}html.js-reveal .reveal{opacity:1;transform:none}.wiggle:active,.press:active{animation:none}}
+
+.noscroll,[style*="overflow-x: auto"]{scrollbar-width:none;-ms-overflow-style:none}
+.noscroll::-webkit-scrollbar,[style*="overflow-x: auto"]::-webkit-scrollbar{display:none;height:0}
 .anim-bob{animation:bb-bob 2.8s ease-in-out infinite}
 .anim-sway{animation:bb-sway 3.2s ease-in-out infinite;transform-origin:50% 90%}
 .anim-float{animation:bb-float 3.6s ease-in-out infinite}
@@ -32,9 +48,9 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 <div style="width: 100%; max-width: 430px; min-height: 0; --mh: 1900px; box-sizing: border-box; font-family: 'Barlow', system-ui, sans-serif; color: #3A1C14; background: #F7F0E6; position: relative">
 
 <header style="position: sticky; top: 0; z-index: 5; background: #F7F0E6; border-bottom: 2px solid #3A1C14">
-<div style="background: #3A1C14; color: #F7F0E6; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-align: center; padding: 8px 12px">FREE SHIPPING OVER [THRESHOLD]</div>
+<div style="background: #3A1C14; color: #F7F0E6; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.06em; padding: 8px 0; overflow: hidden; white-space: nowrap"><div class="marquee slow" aria-label="Free shipping over [threshold]"><span style="padding-right: 6px">FREE SHIPPING OVER [THRESHOLD] ✦ POPPED, NEVER FRIED ✦ 8 FLAVORS ✦ MEET BINI &amp; BOBO ✦ FREE SHIPPING OVER [THRESHOLD] ✦ POPPED, NEVER FRIED ✦ 8 FLAVORS ✦ MEET BINI &amp; BOBO ✦ </span><span aria-hidden="true" style="padding-right: 6px">FREE SHIPPING OVER [THRESHOLD] ✦ POPPED, NEVER FRIED ✦ 8 FLAVORS ✦ MEET BINI &amp; BOBO ✦ FREE SHIPPING OVER [THRESHOLD] ✦ POPPED, NEVER FRIED ✦ 8 FLAVORS ✦ MEET BINI &amp; BOBO ✦ </span></div></div>
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 16px">
-<button type="button" onClick="{{toggle}}" aria-label="{{menuLabel}}" style="width: 44px; height: 44px; border: 2px solid #3A1C14; border-radius: 50%; background: #FBF7F0; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+<button type="button" class="press" onClick="{{toggle}}" aria-label="{{menuLabel}}" style="width: 44px; height: 44px; border: 2px solid #3A1C14; border-radius: 50%; background: #FBF7F0; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><g stroke="#3A1C14" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="17" y2="6"></line><line x1="3" y1="14" x2="17" y2="14"></line></g></svg>
 </button>
 <a href="index.html" aria-label="Beango home" style="text-decoration: none; display: inline-block; background: #3A1C14; padding: 2px 14px; transform: skewX(-10deg)"><span style="display: inline-block; transform: skewX(10deg); font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 28px; line-height: 1.1; color: #F7F0E6">BEANGO</span></a>
@@ -51,13 +67,13 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 
 <section style="padding: 28px 20px 18px; display: flex; flex-direction: column; gap: 8px">
 <div style="font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.12em">RECIPES</div>
-<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 48px; line-height: 0.9; text-transform: uppercase">Little recipes, big crunch.</h1><img src="stk-19.webp" alt="" aria-hidden="true" class="anim-sway" style="width: 120px; height: auto; flex: none"></div>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px"><h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 48px; line-height: 0.9; text-transform: uppercase">Little recipes, big crunch.</h1><img src="stk-19.webp" alt="" aria-hidden="true" class="anim-sway wiggle" style="width: 120px; height: auto; flex: none"></div>
 <p style="margin: 0; font-size: 15px; line-height: 1.5">Four easy ways to put popped nuña on the table.</p>
 </section>
 
 <section style="padding: 0 20px 44px; display: flex; flex-direction: column; gap: 16px">
 <sc-for list="{{recipes}}" as="r" hint-placeholder-count="4">
-<article style="border-radius: 22px; background: {{r.tint}}; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<article class="reveal" data-rk="rc-{{r.id}}" style="border-radius: 22px; background: {{r.tint}}; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <img src="{{r.img}}" alt="{{r.alt}}" class="anim-float" style="width: 78%; height: auto; align-self: center; margin: -4px 0 2px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
 <span style="font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em">NO. {{r.no}}</span>
@@ -75,7 +91,7 @@ a{color:#3A1C14}a:hover{color:#B0302B}
 </section>
 
 <footer style="background: #3A1C14; color: #F7F0E6; padding: 36px 20px 32px; display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #6B4A3E">
-<img src="beach-real.webp" alt="" aria-hidden="true" class="anim-float" style="width: 100%; max-width: 320px; height: auto">
+<img src="foot-04.webp" alt="" aria-hidden="true" class="anim-float wiggle" style="width: 100%; max-width: 330px; height: auto; transform-origin: 50% 80%">
 <span style="font-family: 'Barlow Condensed', sans-serif; font-style: italic; font-weight: 800; font-size: 44px; line-height: 0.9">BEANGO</span>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 20px; font-size: 16px">
 <a href="index.html" style="color: #F7F0E6">Home</a>
